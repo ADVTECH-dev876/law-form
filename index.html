@@ -1,0 +1,1260 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Advisory Law Consultancy | Lex Meridian</title>
+  <!-- Bootstrap 5 + Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+  <!-- Google Fonts: Inter & Playfair for premium feel -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --black: #0a0c0f;
+      --black-soft: #12161c;
+      --blue: #1e6df2;
+      --blue-bright: #3a8bff;
+      --blue-muted: #1a4b8c;
+      --gray-light: #e9edf4;
+      --gray-mid: #9aa7b9;
+      --white: #ffffff;
+      --border-subtle: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background-color: var(--white);
+      color: #1e1e1e;
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    h1, h2, h3, h4, h5, .display-1, .display-2, .display-3 {
+      font-family: 'Playfair Display', serif;
+      font-weight: 600;
+      letter-spacing: -0.02em;
+    }
+
+    /* ---------- DARK SECTIONS (HEADER, HERO, FOOTER) ---------- */
+    .bg-dark-custom {
+      background-color: var(--black);
+      color: var(--white);
+    }
+
+    /* ---- NAVBAR ---- */
+    .navbar-custom {
+      background-color: var(--black);
+      padding: 1.2rem 0;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .navbar-custom .navbar-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--white);
+      letter-spacing: -0.01em;
+    }
+
+    .navbar-custom .navbar-brand span {
+      color: var(--blue);
+    }
+
+    .navbar-custom .nav-link {
+      color: rgba(255, 255, 255, 0.75);
+      font-weight: 400;
+      font-size: 0.95rem;
+      padding: 0.5rem 1rem;
+      transition: color 0.2s ease;
+    }
+
+    .navbar-custom .nav-link:hover,
+    .navbar-custom .nav-link:focus {
+      color: var(--blue-bright);
+    }
+
+    .navbar-custom .btn-outline-blue {
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      font-weight: 500;
+      padding: 0.5rem 1.4rem;
+      border-radius: 0;
+      transition: all 0.25s ease;
+    }
+
+    .navbar-custom .btn-outline-blue:hover {
+      background: var(--blue);
+      color: var(--white);
+      border-color: var(--blue);
+    }
+
+    /* ---- HERO ---- */
+    .hero-section {
+      background-color: var(--black);
+      color: var(--white);
+      padding: 6rem 0 5rem;
+      position: relative;
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .hero-section::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      opacity: 0.4;
+    }
+
+    .hero-kicker {
+      display: inline-block;
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      margin-bottom: 1.5rem;
+      border-left: 3px solid var(--blue);
+      padding-left: 1rem;
+    }
+
+    .hero-title {
+      font-size: 4rem;
+      line-height: 1.1;
+      font-weight: 700;
+      margin-bottom: 1.5rem;
+    }
+
+    .hero-title .highlight {
+      color: var(--blue);
+      position: relative;
+      display: inline-block;
+    }
+
+    .hero-subtitle {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.7);
+      max-width: 600px;
+      margin-bottom: 2.5rem;
+      font-weight: 300;
+    }
+
+    .btn-blue {
+      background-color: var(--blue);
+      color: var(--white);
+      border: none;
+      padding: 0.85rem 2.2rem;
+      font-weight: 500;
+      border-radius: 0;
+      transition: background 0.25s ease, transform 0.2s ease;
+      letter-spacing: 0.02em;
+    }
+
+    .btn-blue:hover {
+      background-color: var(--blue-bright);
+      color: var(--white);
+    }
+
+    .btn-outline-light-custom {
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      color: var(--white);
+      padding: 0.85rem 2.2rem;
+      font-weight: 500;
+      border-radius: 0;
+      transition: all 0.25s ease;
+      background: transparent;
+    }
+
+    .btn-outline-light-custom:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+      background: transparent;
+    }
+
+    /* Stat strip inside hero */
+    .hero-stat {
+      border-left: 2px solid var(--blue);
+      padding-left: 1.2rem;
+      margin-top: 3.5rem;
+    }
+
+    .hero-stat .stat-number {
+      font-size: 2rem;
+      font-weight: 700;
+      color: var(--white);
+      font-family: 'Inter', sans-serif;
+      letter-spacing: -0.02em;
+    }
+
+    .hero-stat .stat-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      font-weight: 500;
+    }
+
+    /* ---- SECTION TITLES / DIVIDERS ---- */
+    .section-divider {
+      width: 60px;
+      height: 3px;
+      background: var(--blue);
+      margin: 1rem 0 2rem;
+    }
+
+    .section-divider.center {
+      margin-left: auto;
+      margin-right: auto;
+    }
+
+    .section-heading {
+      font-size: 2.6rem;
+      font-weight: 700;
+      margin-bottom: 0.75rem;
+    }
+
+    .section-heading .blue {
+      color: var(--blue);
+    }
+
+    .section-subtext {
+      font-size: 1.1rem;
+      color: #5b6778;
+      max-width: 680px;
+      margin: 0 auto;
+      font-weight: 300;
+    }
+
+    /* ---- PRACTICE AREAS ---- */
+    .practice-section {
+      background: #ffffff;
+      padding: 6rem 0;
+    }
+
+    .practice-card {
+      background: #f8fafd;
+      border: 1px solid #e2e8f0;
+      padding: 2.2rem 1.8rem;
+      height: 100%;
+      transition: all 0.3s ease;
+      border-radius: 0;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .practice-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 3px;
+      background: var(--blue);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform 0.35s ease;
+    }
+
+    .practice-card:hover {
+      border-color: #cbd5e1;
+      box-shadow: 0 20px 30px -15px rgba(0, 0, 0, 0.05);
+      background: #ffffff;
+    }
+
+    .practice-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .practice-icon {
+      font-size: 2.2rem;
+      color: var(--blue);
+      margin-bottom: 1.5rem;
+      line-height: 1;
+    }
+
+    .practice-card h4 {
+      font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      font-size: 1.3rem;
+      margin-bottom: 0.75rem;
+      color: #0b1a2e;
+    }
+
+    .practice-card p {
+      font-size: 0.95rem;
+      color: #4a5568;
+      margin-bottom: 1.2rem;
+      line-height: 1.7;
+    }
+
+    .card-link {
+      color: var(--blue);
+      font-weight: 500;
+      text-decoration: none;
+      font-size: 0.9rem;
+      letter-spacing: 0.02em;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.2s ease;
+    }
+
+    .card-link:hover {
+      border-bottom-color: var(--blue);
+      color: var(--blue-muted);
+    }
+
+    .card-link i {
+      font-size: 0.8rem;
+      margin-left: 0.3rem;
+      transition: margin-left 0.2s ease;
+    }
+
+    .card-link:hover i {
+      margin-left: 0.6rem;
+    }
+
+    /* ---- FEATURED IP INSIGHT CARD ---- */
+    .featured-ip-card {
+      background: linear-gradient(145deg, #0a0c0f 0%, #12161c 100%);
+      color: var(--white);
+      border: 1px solid var(--border-subtle);
+      border-left: 4px solid var(--blue);
+      padding: 2.2rem 2rem;
+      margin-top: 3rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .featured-ip-card::after {
+      content: '\F4E1';
+      font-family: 'bootstrap-icons';
+      position: absolute;
+      top: 1rem;
+      right: 1.5rem;
+      font-size: 4rem;
+      color: rgba(30, 109, 242, 0.12);
+      line-height: 1;
+    }
+
+    .featured-ip-card .ip-tag {
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--blue-bright);
+      margin-bottom: 0.75rem;
+    }
+
+    .featured-ip-card h4 {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.6rem;
+      font-weight: 600;
+      margin-bottom: 0.75rem;
+      color: var(--white);
+    }
+
+    .featured-ip-card p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.65);
+      margin-bottom: 1.4rem;
+      max-width: 620px;
+    }
+
+    .btn-ip-outline {
+      border: 1px solid var(--blue);
+      color: var(--blue);
+      background: transparent;
+      padding: 0.6rem 1.6rem;
+      font-weight: 500;
+      font-size: 0.9rem;
+      border-radius: 0;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ip-outline:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* ---- INSIGHTS / PUBLICATION SECTION ---- */
+    .insights-section {
+      background: #f2f5fa;
+      padding: 6rem 0;
+    }
+
+    .insight-item {
+      border-bottom: 1px solid #dce3ec;
+      padding: 1.6rem 0;
+      transition: background 0.2s;
+    }
+
+    .insight-item:last-child {
+      border-bottom: none;
+    }
+
+    .insight-date {
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--blue);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+      margin-bottom: 0.25rem;
+    }
+
+    .insight-title {
+      font-family: 'Inter', sans-serif;
+      font-weight: 500;
+      font-size: 1.2rem;
+      color: #0b1a2e;
+      margin-bottom: 0.3rem;
+    }
+
+    .insight-category {
+      font-size: 0.8rem;
+      color: #6b7a8f;
+      letter-spacing: 0.02em;
+    }
+
+    .insight-item:hover .insight-title {
+      color: var(--blue);
+    }
+
+    .btn-ghost-blue {
+      color: var(--blue);
+      border: 1px solid var(--blue);
+      background: transparent;
+      padding: 0.7rem 2rem;
+      font-weight: 500;
+      border-radius: 0;
+      transition: all 0.25s ease;
+    }
+
+    .btn-ghost-blue:hover {
+      background: var(--blue);
+      color: var(--white);
+    }
+
+    /* ---- ENQUIRE FORM SECTION ---- */
+    .enquire-section {
+      background: var(--black);
+      color: var(--white);
+      padding: 6rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+      position: relative;
+    }
+
+    .enquire-section::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, var(--blue), transparent);
+      opacity: 0.5;
+    }
+
+    .enquire-heading {
+      font-size: 2.6rem;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 0.75rem;
+    }
+
+    .enquire-heading .blue {
+      color: var(--blue);
+    }
+
+    .enquire-subtext {
+      font-size: 1.05rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 520px;
+      font-weight: 300;
+      margin-bottom: 2rem;
+    }
+
+    .enquire-form .form-label {
+      font-size: 0.8rem;
+      font-weight: 600;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255, 255, 255, 0.7);
+      margin-bottom: 0.5rem;
+    }
+
+    .enquire-form .form-control,
+    .enquire-form .form-select {
+      background: var(--black-soft);
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: var(--white);
+      border-radius: 0;
+      padding: 0.8rem 1rem;
+      font-size: 0.95rem;
+      transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+
+    .enquire-form .form-control::placeholder {
+      color: rgba(255, 255, 255, 0.3);
+    }
+
+    .enquire-form .form-control:focus,
+    .enquire-form .form-select:focus {
+      background: var(--black-soft);
+      border-color: var(--blue);
+      color: var(--white);
+      box-shadow: 0 0 0 0.2rem rgba(30, 109, 242, 0.25);
+      outline: none;
+    }
+
+    .enquire-form .form-select option {
+      background: var(--black-soft);
+      color: var(--white);
+    }
+
+    .enquire-form .form-check-input {
+      background-color: var(--black-soft);
+      border-color: rgba(255, 255, 255, 0.3);
+      border-radius: 0;
+    }
+
+    .enquire-form .form-check-input:checked {
+      background-color: var(--blue);
+      border-color: var(--blue);
+    }
+
+    .enquire-form .form-check-label {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.55);
+    }
+
+    .enquire-form .btn-blue {
+      padding: 0.9rem 2.5rem;
+      font-size: 0.95rem;
+      width: 100%;
+    }
+
+    .enquire-info {
+      border-left: 2px solid var(--blue);
+      padding-left: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .enquire-info p {
+      color: rgba(255, 255, 255, 0.6);
+      font-size: 0.95rem;
+      margin-bottom: 1.2rem;
+    }
+
+    .enquire-info .info-item {
+      display: flex;
+      align-items: flex-start;
+      margin-bottom: 1rem;
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.7);
+    }
+
+    .enquire-info .info-item i {
+      color: var(--blue);
+      font-size: 1.1rem;
+      margin-right: 0.9rem;
+      margin-top: 0.15rem;
+    }
+
+    .form-success {
+      display: none;
+      background: rgba(30, 109, 242, 0.12);
+      border: 1px solid var(--blue);
+      color: var(--blue-bright);
+      padding: 1rem 1.4rem;
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+    }
+
+    .form-success.show {
+      display: block;
+    }
+
+    /* ---- QUOTE / TESTIMONIAL ---- */
+    .quote-section {
+      background: var(--black-soft);
+      padding: 5rem 0;
+      border-top: 1px solid var(--border-subtle);
+      border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .quote-text {
+      font-family: 'Playfair Display', serif;
+      font-size: 1.8rem;
+      line-height: 1.4;
+      color: var(--white);
+      font-weight: 500;
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .quote-text .blue {
+      color: var(--blue);
+    }
+
+    .quote-attribution {
+      color: var(--gray-mid);
+      font-size: 0.9rem;
+      margin-top: 1.5rem;
+      letter-spacing: 0.05em;
+    }
+
+    /* ---- FOOTER ---- */
+    .footer-section {
+      background: var(--black);
+      color: rgba(255, 255, 255, 0.65);
+      padding: 4rem 0 2rem;
+      font-size: 0.9rem;
+      border-top: 1px solid var(--border-subtle);
+    }
+
+    .footer-brand {
+      font-family: 'Playfair Display', serif;
+      font-weight: 700;
+      font-size: 1.8rem;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand span {
+      color: var(--blue);
+    }
+
+    .footer-heading {
+      color: var(--white);
+      font-weight: 600;
+      font-size: 0.85rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links li {
+      margin-bottom: 0.6rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: color 0.2s;
+      font-weight: 300;
+    }
+
+    .footer-links a:hover {
+      color: var(--blue-bright);
+    }
+
+    .footer-divider {
+      border-top: 1px solid var(--border-subtle);
+      margin: 2.5rem 0 1.5rem;
+      opacity: 1;
+    }
+
+    .footer-disclaimer {
+      font-size: 0.75rem;
+      color: rgba(255, 255, 255, 0.35);
+      line-height: 1.7;
+    }
+
+    .social-icon {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 36px;
+      height: 36px;
+      border: 1px solid rgba(255, 255, 255, 0.15);
+      color: rgba(255, 255, 255, 0.6);
+      margin-right: 0.5rem;
+      transition: all 0.2s;
+      text-decoration: none;
+    }
+
+    .social-icon:hover {
+      border-color: var(--blue);
+      color: var(--blue);
+    }
+
+    /* ---- DISCLAIMER MODAL (mandatory style like BCI) ---- */
+    .disclaimer-overlay {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(0, 0, 0, 0.92);
+      z-index: 10000;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 1.5rem;
+    }
+
+    .disclaimer-box {
+      background: var(--black-soft);
+      color: var(--white);
+      max-width: 680px;
+      width: 100%;
+      padding: 2.8rem 2.5rem;
+      border: 1px solid rgba(255, 255, 255, 0.1);
+      border-top: 4px solid var(--blue);
+      border-radius: 0;
+    }
+
+    .disclaimer-box h3 {
+      font-size: 1.5rem;
+      margin-bottom: 1.2rem;
+      font-weight: 600;
+    }
+
+    .disclaimer-box p {
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.65);
+      line-height: 1.7;
+      margin-bottom: 1rem;
+    }
+
+    .disclaimer-box .btn-blue {
+      padding: 0.7rem 2.5rem;
+      font-size: 0.9rem;
+      margin-top: 1rem;
+    }
+
+    /* Responsive adjustments */
+    @media (max-width: 991px) {
+      .hero-title {
+        font-size: 2.8rem;
+      }
+      .section-heading {
+        font-size: 2rem;
+      }
+      .hero-section {
+        padding: 4rem 0 3.5rem;
+      }
+      .quote-text {
+        font-size: 1.4rem;
+      }
+      .enquire-heading {
+        font-size: 2rem;
+      }
+    }
+
+    @media (max-width: 767px) {
+      .hero-title {
+        font-size: 2.2rem;
+      }
+      .hero-stat {
+        margin-top: 2rem;
+      }
+      .practice-section,
+      .insights-section,
+      .quote-section,
+      .enquire-section {
+        padding: 3.5rem 0;
+      }
+      .disclaimer-box {
+        padding: 2rem 1.5rem;
+      }
+      .enquire-info {
+        margin-top: 2.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========== DISCLAIMER OVERLAY (BCI-compliant) ========== -->
+  <div id="disclaimerOverlay" class="disclaimer-overlay">
+    <div class="disclaimer-box">
+      <h3>Disclaimer</h3>
+      <p>
+        The Bar Council of India does not permit advertisement or solicitation by advocates in any form or manner. 
+        By accessing this website, you acknowledge and confirm that you are seeking information relating to 
+        <strong>Lex Meridian</strong> of your own accord and that there has been no form of solicitation, 
+        advertisement or inducement by Lex Meridian or its members.
+      </p>
+      <p>
+        The content of this website is for informational purposes only and should not be interpreted as soliciting or advertisement. 
+        No material/information provided on this website should be construed as legal advice. 
+        Lex Meridian shall not be liable for consequences of any action taken by relying on the material/information provided on this website.
+      </p>
+      <button id="acceptDisclaimerBtn" class="btn btn-blue">I Accept</button>
+    </div>
+  </div>
+
+  <!-- ========== NAVBAR ========== -->
+  <nav class="navbar navbar-expand-lg navbar-custom">
+    <div class="container">
+      <a class="navbar-brand" href="#">Lex <span>Meridian</span></a>
+      <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon" style="filter: invert(1);"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto align-items-lg-center">
+          <li class="nav-item"><a class="nav-link" href="#practice">Expertise</a></li>
+          <li class="nav-item"><a class="nav-link" href="#ip">IP</a></li>
+          <li class="nav-item"><a class="nav-link" href="#insights">Insights</a></li>
+          <li class="nav-item"><a class="nav-link" href="#people">People</a></li>
+          <li class="nav-item"><a class="nav-link" href="#contact">Contact</a></li>
+          <li class="nav-item ms-lg-4 mt-3 mt-lg-0">
+            <a class="btn btn-outline-blue" href="#enquire">Enquire</a>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ========== HERO ========== -->
+  <section class="hero-section">
+    <div class="container">
+      <div class="row align-items-center">
+        <div class="col-lg-8">
+          <span class="hero-kicker">Advisory Law Consultancy</span>
+          <h1 class="hero-title">
+            Strategic counsel<br>
+            for a <span class="highlight">complex world</span>
+          </h1>
+          <p class="hero-subtitle">
+            Lex Meridian delivers clear, commercially grounded legal advice to corporations, 
+            funds, and financial institutions — with the discretion and rigour of a boutique practice.
+          </p>
+          <div class="d-flex flex-wrap gap-3">
+            <a href="#practice" class="btn btn-blue">Our expertise</a>
+            <a href="#enquire" class="btn btn-outline-light-custom">Make an enquiry</a>
+          </div>
+
+          <!-- stat strip -->
+          <div class="row mt-5 g-4">
+            <div class="col-6 col-md-3">
+              <div class="hero-stat">
+                <div class="stat-number">30+</div>
+                <div class="stat-label">Years combined</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="hero-stat">
+                <div class="stat-number">200+</div>
+                <div class="stat-label">Transactions</div>
+              </div>
+            </div>
+            <div class="col-6 col-md-3">
+              <div class="hero-stat">
+                <div class="stat-number">98%</div>
+                <div class="stat-label">Client retention</div>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="col-lg-4 d-none d-lg-block text-end">
+          <!-- abstract geometric element -->
+          <div style="border-left: 1px solid rgba(255,255,255,0.08); padding-left: 2rem;">
+            <div style="width: 100%; height: 200px; background: linear-gradient(135deg, #1e6df2 0%, #0a0c0f 100%); opacity: 0.2; margin-bottom: 1.5rem;"></div>
+            <p style="font-size: 0.8rem; color: rgba(255,255,255,0.35); letter-spacing: 0.1em; text-transform: uppercase;">Est. 1994 · Mumbai · Delhi · Singapore</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRACTICE AREAS ========== -->
+  <section id="practice" class="practice-section">
+    <div class="container">
+      <div class="text-center mb-5">
+        <h2 class="section-heading">Our <span class="blue">expertise</span></h2>
+        <div class="section-divider center"></div>
+        <p class="section-subtext">
+          Focused practice groups that combine regulatory depth with transactional pragmatism.
+        </p>
+      </div>
+      <div class="row g-4">
+        <div class="col-md-6 col-lg-4">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-briefcase"></i></div>
+            <h4>Corporate & M&A</h4>
+            <p>Mergers, acquisitions, joint ventures, and complex group restructurings across sectors.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-bank"></i></div>
+            <h4>Financial Services</h4>
+            <p>Regulatory advisory, fund formation, and structuring for banks, NBFCs, and asset managers.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-shield-check"></i></div>
+            <h4>Dispute Resolution</h4>
+            <p>Commercial litigation, international arbitration, and strategic pre-dispute counsel.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-building"></i></div>
+            <h4>Real Estate & Infrastructure</h4>
+            <p>Development, financing, and regulatory approvals for projects and public-private partnerships.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-globe2"></i></div>
+            <h4>Technology & Data</h4>
+            <p>Data protection, technology licensing, and digital regulation for a connected economy.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <div class="col-md-6 col-lg-4">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-file-earmark-text"></i></div>
+            <h4>Tax & Regulatory</h4>
+            <p>Direct and indirect tax advisory, controversy, and regulatory compliance strategy.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+        <!-- ===== INTELLECTUAL PROPERTY CARD ===== -->
+        <div class="col-md-6 col-lg-4" id="ip">
+          <div class="practice-card">
+            <div class="practice-icon"><i class="bi bi-c-circle"></i></div>
+            <h4>Intellectual Property</h4>
+            <p>Patent, trademark, and copyright strategy; IP portfolio management; licensing and enforcement.</p>
+            <a href="#" class="card-link">Explore <i class="bi bi-arrow-right"></i></a>
+          </div>
+        </div>
+      </div>
+
+      <!-- ===== FEATURED IP INSIGHT CARD ===== -->
+      <div class="featured-ip-card">
+        <div class="row align-items-center">
+          <div class="col-lg-8">
+            <div class="ip-tag">Featured IP Insight</div>
+            <h4>Building a resilient IP strategy in the age of AI</h4>
+            <p>
+              As generative AI reshapes innovation, businesses must reassess ownership, licensing, and enforcement of 
+              intellectual property. Our IP team outlines a practical framework for protecting your intangible assets 
+              while navigating emerging regulatory and contractual risks.
+            </p>
+            <a href="#" class="btn btn-ip-outline">Read the full analysis</a>
+          </div>
+          <div class="col-lg-4 d-none d-lg-block text-end">
+            <i class="bi bi-lightbulb" style="font-size: 5rem; color: var(--blue); opacity: 0.35;"></i>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== INSIGHTS ========== -->
+  <section id="insights" class="insights-section">
+    <div class="container">
+      <div class="row align-items-end mb-4">
+        <div class="col-md-8">
+          <h2 class="section-heading">Latest <span class="blue">insights</span></h2>
+          <div class="section-divider"></div>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <a href="#" class="btn btn-ghost-blue">View all publications</a>
+        </div>
+      </div>
+      <div class="row">
+        <div class="col-lg-10">
+          <!-- insight 1 -->
+          <div class="insight-item">
+            <div class="row align-items-center">
+              <div class="col-md-3">
+                <div class="insight-date">18 March 2025</div>
+              </div>
+              <div class="col-md-7">
+                <div class="insight-title">SEBI tightens disclosure norms for offshore funds</div>
+                <div class="insight-category">Financial Services · Regulatory Alert</div>
+              </div>
+              <div class="col-md-2 text-md-end">
+                <a href="#" class="card-link">Read <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <!-- insight 2 -->
+          <div class="insight-item">
+            <div class="row align-items-center">
+              <div class="col-md-3">
+                <div class="insight-date">07 March 2025</div>
+              </div>
+              <div class="col-md-7">
+                <div class="insight-title">The evolving landscape of cross-border data transfers</div>
+                <div class="insight-category">Technology & Data · Analysis</div>
+              </div>
+              <div class="col-md-2 text-md-end">
+                <a href="#" class="card-link">Read <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <!-- insight 3 -->
+          <div class="insight-item">
+            <div class="row align-items-center">
+              <div class="col-md-3">
+                <div class="insight-date">21 February 2025</div>
+              </div>
+              <div class="col-md-7">
+                <div class="insight-title">Arbitration in India: a new era of institutional reform</div>
+                <div class="insight-category">Dispute Resolution · Thought Leadership</div>
+              </div>
+              <div class="col-md-2 text-md-end">
+                <a href="#" class="card-link">Read <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+          <!-- IP INSIGHT ENTRY -->
+          <div class="insight-item">
+            <div class="row align-items-center">
+              <div class="col-md-3">
+                <div class="insight-date">12 February 2025</div>
+              </div>
+              <div class="col-md-7">
+                <div class="insight-title">Trademark enforcement in a digital-first marketplace</div>
+                <div class="insight-category">Intellectual Property · Practical Guide</div>
+              </div>
+              <div class="col-md-2 text-md-end">
+                <a href="#" class="card-link">Read <i class="bi bi-arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ENQUIRE FORM ========== -->
+  <section id="enquire" class="enquire-section">
+    <div class="container">
+      <div class="row g-5 align-items-start">
+        <div class="col-lg-5">
+          <h2 class="enquire-heading">Make an <span class="blue">enquiry</span></h2>
+          <div class="section-divider"></div>
+          <p class="enquire-subtext">
+            Share a few details about your matter and the relevant practice group. 
+            A member of our team will respond within one business day.
+          </p>
+
+          <div class="enquire-info">
+            <p>We treat every enquiry with discretion and confidentiality.</p>
+            <div class="info-item">
+              <i class="bi bi-geo-alt"></i>
+              <span>One Meridian Place, Nariman Point, Mumbai 400021</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-telephone"></i>
+              <span>+91 22 4000 8800</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-envelope"></i>
+              <span>counsel@lexmeridian.in</span>
+            </div>
+            <div class="info-item">
+              <i class="bi bi-clock"></i>
+              <span>Mon – Fri, 9:30 am – 6:30 pm IST</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="col-lg-7">
+          <form id="enquireForm" class="enquire-form" novalidate>
+            <div class="row g-3">
+              <div class="col-md-6">
+                <label for="enqName" class="form-label">Full name</label>
+                <input type="text" class="form-control" id="enqName" placeholder="Your full name" required>
+              </div>
+              <div class="col-md-6">
+                <label for="enqEmail" class="form-label">Email address</label>
+                <input type="email" class="form-control" id="enqEmail" placeholder="you@company.com" required>
+              </div>
+              <div class="col-md-6">
+                <label for="enqPhone" class="form-label">Phone (optional)</label>
+                <input type="tel" class="form-control" id="enqPhone" placeholder="+91 98XXX XXXXX">
+              </div>
+              <div class="col-md-6">
+                <label for="enqOrg" class="form-label">Organisation (optional)</label>
+                <input type="text" class="form-control" id="enqOrg" placeholder="Company / fund / institution">
+              </div>
+              <div class="col-12">
+                <label for="enqArea" class="form-label">Practice area</label>
+                <select class="form-select" id="enqArea" required>
+                  <option value="" selected disabled>Select a practice area</option>
+                  <option>Corporate & M&A</option>
+                  <option>Financial Services</option>
+                  <option>Dispute Resolution</option>
+                  <option>Real Estate & Infrastructure</option>
+                  <option>Technology & Data</option>
+                  <option>Tax & Regulatory</option>
+                  <option>Intellectual Property</option>
+                  <option>Other / general enquiry</option>
+                </select>
+              </div>
+              <div class="col-12">
+                <label for="enqMessage" class="form-label">Brief description</label>
+                <textarea class="form-control" id="enqMessage" rows="4" placeholder="Please share a brief outline of your matter (without confidential details)." required></textarea>
+              </div>
+              <div class="col-12">
+                <div class="form-check">
+                  <input class="form-check-input" type="checkbox" id="enqConsent" required>
+                  <label class="form-check-label" for="enqConsent">
+                    I understand that submitting this form does not create an advocate-client relationship, and I have read the disclaimer.
+                  </label>
+                </div>
+              </div>
+              <div class="col-12 mt-2">
+                <button type="submit" class="btn btn-blue">Submit enquiry</button>
+              </div>
+            </div>
+
+            <!-- success message -->
+            <div id="enquireSuccess" class="form-success" role="status">
+              <i class="bi bi-check-circle me-2"></i>
+              Thank you — your enquiry has been received. A member of our team will be in touch shortly.
+            </div>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== QUOTE / TESTIMONIAL ========== -->
+  <section class="quote-section">
+    <div class="container text-center">
+      <p class="quote-text">
+        “Lex Meridian combines the rigour of a large firm with the responsiveness and commercial clarity of a trusted advisor.”
+      </p>
+      <div class="quote-attribution">
+        — General Counsel, Global Investment Bank
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== FOOTER ========== -->
+  <footer id="contact" class="footer-section">
+    <div class="container">
+      <div class="row g-4">
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-brand">Lex <span>Meridian</span></div>
+          <p style="font-size: 0.9rem; max-width: 300px; color: rgba(255,255,255,0.5);">
+            Strategic legal counsel for businesses navigating complexity. Offices in Mumbai, New Delhi, and Singapore.
+          </p>
+          <div class="mt-4">
+            <a href="#" class="social-icon"><i class="bi bi-linkedin"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-twitter-x"></i></a>
+            <a href="#" class="social-icon"><i class="bi bi-envelope"></i></a>
+          </div>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-heading">Practice</div>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">Corporate & M&A</a></li>
+            <li><a href="#">Financial Services</a></li>
+            <li><a href="#">Dispute Resolution</a></li>
+            <li><a href="#">Technology & Data</a></li>
+            <li><a href="#">Intellectual Property</a></li>
+            <li><a href="#">Tax & Regulatory</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-2 col-md-6">
+          <div class="footer-heading">Firm</div>
+          <ul class="list-unstyled footer-links">
+            <li><a href="#">About us</a></li>
+            <li><a href="#">People</a></li>
+            <li><a href="#">Insights</a></li>
+            <li><a href="#">Careers</a></li>
+            <li><a href="#enquire">Enquire</a></li>
+          </ul>
+        </div>
+        <div class="col-lg-4 col-md-6">
+          <div class="footer-heading">Contact</div>
+          <ul class="list-unstyled footer-links">
+            <li><i class="bi bi-geo-alt me-2" style="color: var(--blue);"></i> One Meridian Place, Nariman Point, Mumbai 400021</li>
+            <li><i class="bi bi-telephone me-2" style="color: var(--blue);"></i> +91 22 4000 8800</li>
+            <li><i class="bi bi-envelope me-2" style="color: var(--blue);"></i> counsel@lexmeridian.in</li>
+          </ul>
+        </div>
+      </div>
+      <hr class="footer-divider">
+      <div class="row">
+        <div class="col-md-8">
+          <p class="footer-disclaimer">
+            The Bar Council of India does not permit advertisement or solicitation by advocates in any form or manner. 
+            By accessing this website, you acknowledge that you are seeking information relating to Lex Meridian of your own accord. 
+            The content is for informational purposes only and should not be construed as legal advice.
+          </p>
+        </div>
+        <div class="col-md-4 text-md-end">
+          <p class="footer-disclaimer">© 2025 Lex Meridian. All rights reserved.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS (for navbar toggle) -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    (function() {
+      // Disclaimer modal: hide on "I Accept"
+      const overlay = document.getElementById('disclaimerOverlay');
+      const acceptBtn = document.getElementById('acceptDisclaimerBtn');
+
+      // Disable body scrolling when overlay is visible
+      document.body.style.overflow = 'hidden';
+
+      acceptBtn.addEventListener('click', function() {
+        overlay.style.display = 'none';
+        document.body.style.overflow = ''; // restore scrolling
+      });
+
+      // Enquiry form submission (client-side demo)
+      const enquireForm = document.getElementById('enquireForm');
+      const enquireSuccess = document.getElementById('enquireSuccess');
+
+      enquireForm.addEventListener('submit', function(event) {
+        event.preventDefault();
+
+        // Native validation styling
+        if (!enquireForm.checkValidity()) {
+          enquireForm.classList.add('was-validated');
+          return;
+        }
+
+        // Simulate successful submission
+        enquireSuccess.classList.add('show');
+        enquireForm.reset();
+        enquireForm.classList.remove('was-validated');
+
+        // Scroll success message into view
+        enquireSuccess.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      });
+
+      // Optional: close navbar on link click (mobile)
+      const navLinks = document.querySelectorAll('.navbar-nav .nav-link');
+      const navbarCollapse = document.getElementById('mainNav');
+      navLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          if (window.innerWidth < 992 && navbarCollapse.classList.contains('show')) {
+            const bsCollapse = new bootstrap.Collapse(navbarCollapse, { toggle: false });
+            bsCollapse.hide();
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
